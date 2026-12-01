@@ -4,6 +4,91 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pink MOD • Kho nội dung</title>
 <style>
+.welcome{
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:radial-gradient(circle at top,#471b48,#130817 75%);
+}
+.welcomeCard{
+  width:100%;
+  max-width:420px;
+  padding:28px 22px;
+  border:1px solid #ff70dc;
+  border-radius:24px;
+  background:linear-gradient(145deg,#29152f,#170d20);
+  box-shadow:0 0 30px #ff35c866,inset 0 0 25px #ff35c822;
+  text-align:center;
+  color:#fff;
+}
+.welcomeIcon{
+  width:55px;
+  height:55px;
+  margin:0 auto 18px;
+  border:1px solid #ff7ce1;
+  border-radius:17px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:30px;
+  color:#ff8de5;
+  box-shadow:0 0 18px #ff45d766;
+}
+.welcomeLabel{
+  color:#ff91e7;
+  font-size:11px;
+  letter-spacing:3px;
+}
+.welcomeCard h1{
+  font-size:25px;
+  margin:18px 0 10px;
+}
+.welcomeCard h1 span{
+  color:#ff75db;
+}
+.welcomeAccess{
+  color:#ffb1ec;
+  font-size:12px;
+  letter-spacing:1px;
+}
+.welcomeStatus{
+  margin:20px 0;
+  padding:10px;
+  border:1px solid #873c79;
+  border-radius:10px;
+  color:#ff9ce9;
+  font-size:11px;
+}
+.welcomeCard p{
+  color:#d9bad9;
+  font-size:13px;
+  line-height:1.7;
+  margin:20px 0;
+}
+.welcomeBtn{
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(90deg,#ff4fc9,#c45bff);
+  color:#fff;
+  font-weight:bold;
+  font-size:14px;
+  box-shadow:0 0 20px #ff42c766;
+}
+.welcomeFooter{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:24px;
+  font-size:10px;
+  color:#d5a8d5;
+  letter-spacing:1px;
+}
 :root{--bg:#fff0f8;--panel:rgba(255,255,255,.74);--panel2:#ffe1f1;--pink:#ff65b5;--pink2:#d94bcb;--txt:#572744;--muted:#986782;--line:#f5b8d8;--cyan:#70dce8}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 8% 6%,#ffb9df 0,transparent 32%),radial-gradient(circle at 92% 15%,#e9c5ff 0,transparent 28%),radial-gradient(circle at 45% 80%,#ffd0e9 0,transparent 40%),linear-gradient(135deg,#fff0f8,#ffe1f2 48%,#f7e4ff);background-attachment:fixed;color:var(--txt);font:14px system-ui,-apple-system,Segoe UI,sans-serif;padding:12px 12px 90px}
 .wrap{max-width:720px;margin:auto}.card,.panel{background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,235,247,.72));border:1px solid rgba(255,155,205,.72);border-radius:20px;padding:12px;margin:10px 0;box-shadow:0 8px 26px #c75d9b20;backdrop-filter:blur(14px)}
@@ -19,7 +104,25 @@ button.secondary{background:#ffe5f4;color:#b34b87}button:active{transform:scale(
 .section{margin-top:16px}.empty{text-align:center;color:var(--muted);padding:20px}.music{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(690px,calc(100% - 24px));z-index:4;background:#fff0f9e8;border:1px solid #e879bd;border-radius:30px;padding:8px 12px;backdrop-filter:blur(10px);display:flex;align-items:center;gap:8px}.music .song{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#a84278}.music button{padding:7px 10px}.editor{display:none}.editor.open{display:block}.editor>*{margin:7px 0}.editor textarea{min-height:75px}.editor .two{display:grid;grid-template-columns:1fr 1fr;gap:7px}.toast{display:none;background:#ffe1f1;color:#963d73;padding:9px;border-radius:10px}.toast.show{display:block}
 @media(max-width:450px){body{padding:8px 8px 90px}.card,.panel{padding:10px}.item .actions{flex-direction:column}.stats{gap:5px}.stat{padding:8px 5px}}
 </style></head>
-<body><div class="wrap">
+<body>
+<div id="welcomeScreen" class="welcome">
+  <div class="welcomeCard">
+    <div class="welcomeIcon">+</div>
+    <div class="welcomeLabel">SYSTEM // SECURE ACCESS</div>
+    <h1>WELCOME TO <span>NVCMOD</span></h1>
+    <div class="welcomeAccess">ACCESS GRANTED • SONCHOIGAME</div>
+    <div class="welcomeStatus">🔴 NVCMOD ONLINE • CONTENT UPDATED</div>
+    <p>KHO LƯU TRỮ MOD VÀ TIỆN ÍCH CỦA NVCMOD</p>
+    <button id="enterWeb" class="welcomeBtn">
+      ✦ &nbsp; VÀO WEB NGAY &nbsp; ➜
+    </button>
+    <div class="welcomeFooter">
+      <span>ENCRYPTED SESSION</span>
+      <span>NVC // 2026</span>
+    </div>
+  </div>
+</div>
+<div class="wrap">
 <div class="panel hero">
 <img class="avatar" id="avatar" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=300&q=80" alt="Ảnh đại diện">
 <div><span class="chip" id="siteName">Sonchoigame ♡</span></div>
@@ -106,4 +209,11 @@ $("play").onclick=async()=>{if(!$("audio").src){toast("Thiết lập URL nhạc 
 $("export").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="pinksite-data.json";a.click();URL.revokeObjectURL(a.href)};
 $("importBtn").onclick=()=> $("importFile").click();$("importFile").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{data=JSON.parse(r.result);save();render();bindEdit();toast("Đã nhập dữ liệu")}catch(err){toast("JSON không hợp lệ")}};r.readAsText(f)};
 if(data.musicUrl){$("audio").src=data.musicUrl;$("songLabel").textContent=data.musicTitle||"Nhạc nền"}render();
+$("enterWeb").onclick=()=>{
+  $("welcomeScreen").style.display="none";
+  if(data.musicUrl){
+    $("audio").src=data.musicUrl;
+    $("audio").play().catch(()=>{});
+  }
+};
 </script></body></html>
