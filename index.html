@@ -54,7 +54,16 @@ function renderCats(){ $("cats").innerHTML=data.categories.map(c=>`<button class
 function card(it,i){let f=favs.includes(i);return `<div class="card item"><img src="${it.image||'https://placehold.co/100x100/251a31/e879bd?text=%E2%9C%A7'}"><div class="details"><div class="label">${it.category||"KHÁC"}</div><h3>${it.title}</h3><p>${it.desc||""}</p></div><div class="actions"><button class="secondary iconbtn fav" data-i="${i}">${f?"♥":"♡"}</button><a class="btn iconbtn" href="${safeUrl(it.link)}" target="_blank" rel="noopener">↗</a></div></div>`}
 function render(){renderHeader();renderSocial();renderCats();$("statFiles").textContent=data.items.length;let q=$("search").value.toLowerCase();let arr=data.items.map((it,i)=>({...it,_i:i})).filter(it=>(activeCat==="TẤT CẢ"||it.category===activeCat)&&(`${it.title} ${it.desc} ${it.category}`).toLowerCase().includes(q));if($("sort").value==="az")arr.sort((a,b)=>a.title.localeCompare(b.title));else arr.reverse();let groups={};arr.forEach(it=>(groups[it.category||"KHÁC"]??=[]).push(it));$("content").innerHTML=Object.keys(groups).map(g=>`<div class="section"><div class="panel"><h2>✧ ${g}</h2>${groups[g].map(it=>card(it,it._i)).join("")}</div></div>`).join("")||'<div class="empty">Không tìm thấy nội dung</div>';document.querySelectorAll(".fav").forEach(b=>b.onclick=()=>{let i=+b.dataset.i;favs.includes(i)?favs=favs.filter(x=>x!==i):favs.push(i);localStorage.setItem("pinksite_favs",JSON.stringify(favs));render()});let favItems=data.items.map((it,i)=>({...it,_i:i})).filter(it=>favs.includes(it._i));$("favContent").innerHTML=favItems.length?favItems.map(it=>card(it,it._i)).join(""):'<div class="empty">Chưa có mục yêu thích</div>'}
 function bindEdit(){ $("eSiteName").value=data.siteName;$("eBrand").value=data.brand;$("eSubtitle").value=data.subtitle;$("eAvatar").value=data.avatar;$("eMainLink").value=data.mainLink}
-$("toggleEditor").onclick=()=>{$("editor").classList.toggle("open");bindEdit()};
+$("toggleEditor").onclick=()=>{
+  const pass=prompt("Nhập mật khẩu quản lý:");
+  if(pass===null)return;
+  if(pass==="29040929"){
+    $("editor").classList.toggle("open");
+    bindEdit();
+  }else{
+    alert("Sai mật khẩu!");
+  }
+};
 $("addSocial").onclick=()=>{let name=$("eSocialName").value.trim(),url=$("eSocialUrl").value.trim();if(!name||!url)return toast("Nhập tên và URL trước");data.social.push({name,url,icon:"✧"});$("eSocialName").value=$("eSocialUrl").value="";save();render();toast("Đã thêm liên kết")};
 $("addCategory").onclick=()=>{let c=$("eCategory").value.trim().toUpperCase();if(!c)return;if(!data.categories.includes(c))data.categories.push(c);$("eCategory").value="";save();renderCats();toast("Đã thêm danh mục")};
 $("addItem").onclick=()=>{let title=$("eTitle").value.trim();if(!title)return toast("Nhập tên nội dung");data.items.push({title,desc:$("eDesc").value,image:$("eImage").value,link:$("eLink").value,category:$("eCat").value});["eTitle","eDesc","eImage","eLink"].forEach(id=>$(id).value="");save();render();toast("Đã thêm nội dung")};
