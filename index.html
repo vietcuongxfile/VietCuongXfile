@@ -254,23 +254,35 @@ function render(){renderHeader();renderSocial();renderCats();renderDeleteManager
 function bindEdit(){ $("eSiteName").value=data.siteName;$("eBrand").value=data.brand;$("eSubtitle").value=data.subtitle;$("eAvatar").value=data.avatar;$("eMainLink").value=data.mainLink}
 $("toggleEditor").onclick=async()=>{
   try{
-    if(auth.currentUser){
-      $("editor").classList.toggle("open");
-      if($("editor").classList.contains("open")) bindEdit();
+    if($("editor").classList.contains("open")){
+      $("editor").classList.remove("open");
       return;
     }
 
-    const email=prompt("Nhập email quản trị Firebase:");
-    if(!email)return;
+    let user=auth.currentUser;
+    let password;
 
-    const password=prompt("Nhập mật khẩu Firebase:");
-    if(!password)return;
+    if(user && user.email){
+      password=prompt("Nhập mật khẩu quản trị:");
+      if(!password)return;
 
-    await auth.signInWithEmailAndPassword(email,password);
+      const credential=firebase.auth.EmailAuthProvider.credential(
+        user.email,password
+      );
+
+      await user.reauthenticateWithCredential(credential);
+    }else{
+      const email=prompt("Nhập email quản trị Firebase:");
+      if(!email)return;
+
+      password=prompt("Nhập mật khẩu Firebase:");
+      if(!password)return;
+
+      await auth.signInWithEmailAndPassword(email,password);
+    }
 
     $("editor").classList.add("open");
     bindEdit();
-
     alert("Đăng nhập quản trị thành công!");
   }catch(err){
     alert("Đăng nhập thất bại: "+err.message);
