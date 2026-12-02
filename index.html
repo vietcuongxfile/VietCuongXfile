@@ -1,5 +1,8 @@
 <!doctype html>
 <html lang="vi">
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pink MOD • Kho nội dung</title>
@@ -152,9 +155,26 @@ button.secondary{background:#ffe5f4;color:#b34b87}button:active{transform:scale(
 <div class="music"><span>♫</span><span class="song" id="songLabel">Chưa thiết lập nhạc</span><button id="play">▶</button><button id="stop" class="secondary">■</button></div><audio id="audio" loop></audio>
 <script>
 const defaults={siteName:"Sonchoigame ♡",brand:"✦ PINK MOD ✦",subtitle:"Kho nội dung • liên kết • chia sẻ",avatar:"",mainLink:"#",categories:["TẤT CẢ","MOD","PATCH","IPA","APP","KHÁC"],social:[{name:"Youtube",url:"#",icon:"▶"},{name:"TikTok",url:"#",icon:"♪"},{name:"Telegram",url:"#",icon:"✈"},{name:"Discord",url:"#",icon:"◈"}],items:[{title:"Chào mừng",desc:"Thêm nội dung của bạn trong phần quản lý.",category:"KHÁC",image:"",link:"#"}],musicUrl:"",musicTitle:""};
-let data;try{data=JSON.parse(localStorage.getItem("pinksite_data"))||defaults}catch(e){data=defaults}
+const firebaseConfig = {
+  apiKey: "AIzaSyACRP_q1WUi7LNQifDgl6d8G7vow_fxhE0",
+  authDomain: "pink-mod.firebaseapp.com",
+  projectId: "pink-mod",
+  storageBucket: "pink-mod.firebasestorage.app",
+  messagingSenderId: "907023502883",
+  appId: "1:907023502883:web:55ffdf0604796bdea86b96",
+  measurementId: "G-MK636WG2W9"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+const siteRef = db.collection("siteData").doc("main");
+let data=defaults;
 let favs=JSON.parse(localStorage.getItem("pinksite_favs")||"[]"),activeCat="TẤT CẢ";
-const $=id=>document.getElementById(id),save=()=>localStorage.setItem("pinksite_data",JSON.stringify(data));
+const $=id=>document.getElementById(id),
+save=()=>siteRef.set({data},{merge:true})
+  .catch(err=>alert("Lỗi lưu dữ liệu: "+err.message));
 function safeUrl(u){return u||"#"}function toast(s){$("toast").textContent=s;$("toast").classList.add("show");setTimeout(()=> $("toast").classList.remove("show"),2400)}
 function renderHeader(){ $("siteName").textContent=data.siteName;$("brand").textContent=data.brand;$("subtitle").textContent=data.subtitle;$("avatar").src=data.avatar||"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=300&q=80";$("mainLink").href=safeUrl(data.mainLink)}
 function renderSocial(){
@@ -210,6 +230,19 @@ function renderDeleteManager(){
     favs=favs.filter(x=>x!==i).map(x=>x>i?x-1:x);
     localStorage.setItem("pinksite_favs",JSON.stringify(favs));
     save();
+    siteRef.get().then(doc=>{
+  if(doc.exists && doc.data().data){
+    data=doc.data().data;
+  }else{
+    data=defaults;
+    return siteRef.set({data:defaults});
+  }
+}).then(()=>{
+  render();
+}).catch(err=>{
+  console.error("Firebase:",err);
+  alert("Không tải được dữ liệu: "+err.message);
+});
     render();
     toast("Đã xóa nội dung");
   };
@@ -219,14 +252,28 @@ function renderDeleteManager(){
 }
 function render(){renderHeader();renderSocial();renderCats();renderDeleteManager();$("statFiles").textContent=data.items.length;let q=$("search").value.toLowerCase();let arr=data.items.map((it,i)=>({...it,_i:i})).filter(it=>(activeCat==="TẤT CẢ"||it.category===activeCat)&&(`${it.title} ${it.desc} ${it.category}`).toLowerCase().includes(q));if($("sort").value==="az")arr.sort((a,b)=>a.title.localeCompare(b.title));else arr.reverse();let groups={};arr.forEach(it=>(groups[it.category||"KHÁC"]??=[]).push(it));$("content").innerHTML=Object.keys(groups).map(g=>`<div class="section"><div class="panel"><h2>✧ ${g}</h2>${groups[g].map(it=>card(it,it._i)).join("")}</div></div>`).join("")||'<div class="empty">Không tìm thấy nội dung</div>';document.querySelectorAll(".fav").forEach(b=>b.onclick=()=>{let i=+b.dataset.i;favs.includes(i)?favs=favs.filter(x=>x!==i):favs.push(i);localStorage.setItem("pinksite_favs",JSON.stringify(favs));render()});let favItems=data.items.map((it,i)=>({...it,_i:i})).filter(it=>favs.includes(it._i));$("favContent").innerHTML=favItems.length?favItems.map(it=>card(it,it._i)).join(""):'<div class="empty">Chưa có mục yêu thích</div>'}
 function bindEdit(){ $("eSiteName").value=data.siteName;$("eBrand").value=data.brand;$("eSubtitle").value=data.subtitle;$("eAvatar").value=data.avatar;$("eMainLink").value=data.mainLink}
-$("toggleEditor").onclick=()=>{
-  const pass=prompt("Nhập mật khẩu quản lý:");
-  if(pass===null)return;
-  if(pass==="29040929"){
-    $("editor").classList.toggle("open");
+$("toggleEditor").onclick=async()=>{
+  try{
+    if(auth.currentUser){
+      $("editor").classList.toggle("open");
+      if($("editor").classList.contains("open")) bindEdit();
+      return;
+    }
+
+    const email=prompt("Nhập email quản trị Firebase:");
+    if(!email)return;
+
+    const password=prompt("Nhập mật khẩu Firebase:");
+    if(!password)return;
+
+    await auth.signInWithEmailAndPassword(email,password);
+
+    $("editor").classList.add("open");
     bindEdit();
-  }else{
-    alert("Sai mật khẩu!");
+
+    alert("Đăng nhập quản trị thành công!");
+  }catch(err){
+    alert("Đăng nhập thất bại: "+err.message);
   }
 };
 $("addSocial").onclick=()=>{let name=$("eSocialName").value.trim(),url=$("eSocialUrl").value.trim();if(!name||!url)return toast("Nhập tên và URL trước");data.social.push({name,url,icon:"✧"});$("eSocialName").value=$("eSocialUrl").value="";save();render();toast("Đã thêm liên kết")};
