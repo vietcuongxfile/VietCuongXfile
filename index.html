@@ -285,7 +285,30 @@ $("setMusic").onclick=()=>{data.musicUrl=$("musicUrl").value;data.musicTitle=$("
 $("play").onclick=async()=>{if(!$("audio").src){toast("Thiết lập URL nhạc trong Quản lý");return}try{await $("audio").play();$("play").textContent="Ⅱ"}catch(e){toast("Không thể phát: kiểm tra URL nhạc")}};$("stop").onclick=()=>{$("audio").pause();$("audio").currentTime=0;$("play").textContent="▶"};
 $("export").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="pinksite-data.json";a.click();URL.revokeObjectURL(a.href)};
 $("importBtn").onclick=()=> $("importFile").click();$("importFile").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{data=JSON.parse(r.result);save();render();bindEdit();toast("Đã nhập dữ liệu")}catch(err){toast("JSON không hợp lệ")}};r.readAsText(f)};
-if(data.musicUrl){$("audio").src=data.musicUrl;$("songLabel").textContent=data.musicTitle||"Nhạc nền"}render();
+async function loadData(){
+  try{
+    const doc = await siteRef.get();
+
+    if(doc.exists && doc.data().data){
+      data = doc.data().data;
+    }
+
+    if(data.musicUrl){
+      $("audio").src = data.musicUrl;
+      $("songLabel").textContent = data.musicTitle || "Nhạc nền";
+      $("musicUrl").value = data.musicUrl;
+      $("musicTitle").value = data.musicTitle || "";
+    }
+
+    render();
+  }catch(err){
+    console.error(err);
+    alert("Lỗi tải dữ liệu: " + err.message);
+    render();
+  }
+}
+
+loadData();
 $("enterWeb").onclick=()=>{
   $("welcomeScreen").style.display="none";
   if(data.musicUrl){
