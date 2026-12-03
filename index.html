@@ -51,104 +51,9 @@ input,textarea,select{width:100%;background:#160a25;color:#fff0ff;border:1px sol
 .welcomeLabel{color:#ff91e7;font-size:11px;letter-spacing:3px}.welcomeCard h2{font-size:25px;margin:18px 0 10px;color:white}.welcomeCard h2 span{color:#ff75db}.welcomeAccess{color:#ffb1ec;font-size:12px;letter-spacing:1px}.welcomeStatus{margin:20px 0;padding:10px;border:1px solid #873c79;border-radius:10px;color:#ff9ce9;font-size:11px}.welcomeCard p{color:#d9bad9;font-size:13px;line-height:1.7;margin:20px 0}.welcomeBtn{width:100%;padding:15px}.welcomeFooter{display:flex;justify-content:space-between;gap:10px;margin-top:24px;font-size:10px;color:#d5a8d5;letter-spacing:1px}
 details{margin:10px 0;border:1px solid #87459e;border-radius:12px;padding:10px;background:#160a25}summary{cursor:pointer;color:#ff9be9;font-weight:800}
 @media(max-width:480px){.wrap{width:calc(100% - 16px)}.panel,.card{padding:11px}.item .actions{flex-direction:column}.stats{gap:5px}h1{font-size:22px}.two{grid-template-columns:1fr}}
-
-/* NVCMOD NEON PINK — bố cục và chữ đứng yên; chỉ nền vũ trụ chuyển động nhẹ */
-:root{--bg:#16001f;--panel:rgba(255,126,232,.72);--panel2:rgba(255,184,245,.72);--pink:#ff22c8;--pink2:#ff72e5;--cyan:#ffd8fb;--txt:#fff8ff;--muted:#ffe0fa;--line:#ff8be9}
-html,body{background-color:#190020}
-body{background-image:radial-gradient(ellipse at 50% 18%,rgba(255,0,204,.36),transparent 34%),radial-gradient(ellipse at 8% 65%,rgba(255,73,223,.38),transparent 31%),radial-gradient(ellipse at 92% 72%,rgba(174,27,255,.32),transparent 34%),linear-gradient(145deg,#17001f 0%,#3b064f 42%,#21002e 72%,#100019 100%);background-attachment:fixed;isolation:isolate}
-body:before,body:after{z-index:-1;inset:-28%;content:"";position:fixed;pointer-events:none;background-repeat:repeat;will-change:transform}
-body:before{opacity:.72;filter:drop-shadow(0 0 8px #ff39df);background-image:radial-gradient(2px 2px at 12% 18%,#fff 55%,transparent 70%),radial-gradient(2px 2px at 72% 24%,#ffd7fb 55%,transparent 70%),radial-gradient(3px 3px at 48% 72%,#fff 55%,transparent 70%),radial-gradient(1px 1px at 88% 83%,#ff8be9 55%,transparent 70%),radial-gradient(2px 2px at 28% 91%,#fff 55%,transparent 70%),radial-gradient(ellipse at 20% 30%,rgba(255,0,210,.18),transparent 22%),radial-gradient(ellipse at 80% 68%,rgba(180,30,255,.2),transparent 25%);background-size:330px 290px,410px 360px,370px 330px,290px 310px,350px 300px,100% 100%,100% 100%;animation:cosmicDrift 85s ease-in-out infinite alternate}
-body:after{opacity:.42;filter:blur(5px);background-image:radial-gradient(ellipse at 18% 80%,rgba(255,70,226,.32),transparent 24%),radial-gradient(ellipse at 83% 20%,rgba(204,55,255,.27),transparent 26%),radial-gradient(2px 2px at 34% 42%,#fff 55%,transparent 70%),radial-gradient(2px 2px at 68% 62%,#ffc4f8 55%,transparent 70%);background-size:100% 100%,100% 100%,420px 380px,390px 350px;animation:cosmicDrift2 110s ease-in-out infinite alternate}
-@keyframes cosmicDrift{from{transform:translate3d(-5px,4px,0) scale(1)}to{transform:translate3d(10px,-9px,0) scale(1.025)}}
-@keyframes cosmicDrift2{from{transform:translate3d(7px,-4px,0)}to{transform:translate3d(-9px,7px,0)}}
-/* Tất cả chữ, nút, logo và chi tiết giao diện không tự chuyển động */
-.orbit,.floatHeart{animation:none!important}
-.panel,.card{background:linear-gradient(145deg,rgba(255,154,239,.88),rgba(255,91,220,.70));border:1.5px solid #ffd8fb;border-radius:22px;box-shadow:0 0 18px rgba(255,35,210,.48),inset 0 0 18px rgba(255,255,255,.48);backdrop-filter:blur(12px)}
-.topbar{position:relative}.clock{color:#fff;text-shadow:0 0 8px #ff19d0,0 0 18px #ff19d0;background:linear-gradient(100deg,rgba(255,25,204,.75),rgba(255,132,236,.62));border:2px solid #ffd8fb;border-radius:30px;padding:9px 17px;box-shadow:0 0 15px #ff27d6}
-.menuBtn{background:linear-gradient(145deg,#ff45d5,#bd08b4);border:2px solid #ffe1fb;box-shadow:0 0 15px #ff29d7}.menu{background:linear-gradient(145deg,#ffb1f0,#ff62dc);border:2px solid #fff0ff;box-shadow:0 0 22px #ff29d7}.menu button{color:#76005e;font-weight:900}
-button,.btn{background:linear-gradient(110deg,#ff27c9,#ff75df 55%,#e915bb);border:1.5px solid #fff0ff;color:#fff;border-radius:30px;box-shadow:0 0 12px rgba(255,35,210,.5),inset 0 1px 5px rgba(255,255,255,.65);text-shadow:0 1px 3px #a00083}
-button.secondary{background:linear-gradient(110deg,#ffb4ed,#ff73d9);border:1px solid #fff;color:#8d006d;text-shadow:none}
-.hero{background:transparent;border:0;box-shadow:none;backdrop-filter:none;padding-top:20px}.hero:before{background:#ff24d4;opacity:.25}
-.avatar{border:3px solid #fff0ff;box-shadow:0 0 14px #ff1bd1,0 0 34px #ff48dc}.orbit{border-color:#fff0ff;box-shadow:0 0 13px #ff2bd9,inset 0 0 9px #ff2bd9}.orbit:after{background:#fff;box-shadow:0 0 13px 5px #ff36dc}
-.floatHeart{color:#fff;text-shadow:0 0 12px #ff16d1}
-.chip{background:linear-gradient(110deg,#ff3bd2,#ff9be9);border:1px solid #fff;color:#fff;box-shadow:0 0 13px #ff26d2}
-h1{color:#fff;font-size:clamp(27px,7vw,42px);letter-spacing:2px;text-shadow:0 2px 0 #b60091,0 0 10px #ff1bd1,0 0 24px #ff4bdf}
-h2{color:#d900a9;text-shadow:0 0 8px rgba(255,255,255,.8)}.sub{color:#fff0fd;text-shadow:0 1px 4px #a90089}
-.stats{gap:7px}.stat{background:linear-gradient(145deg,rgba(255,190,245,.95),rgba(255,103,222,.84));border:2px solid #fff0ff;border-radius:20px;color:#a60083;box-shadow:0 0 14px #ff30d5,inset 0 0 12px #fff}.stat strong{color:#d000a7;text-shadow:0 0 7px #fff}.stat small{font-weight:800;color:#85006a}
-.social{gap:9px}.social a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:58px;background:linear-gradient(145deg,rgba(255,207,248,.98),rgba(255,130,229,.9));border:2px solid #fff0ff;border-radius:20px;color:#a00083;font-size:16px;font-weight:900;box-shadow:0 0 13px rgba(255,27,208,.55),inset 0 0 12px #fff;text-shadow:0 1px 0 #fff}
-.social .brandIcon{display:inline-grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:linear-gradient(145deg,#e900b8,#a50091);color:#fff;font-size:20px;font-weight:1000;box-shadow:0 0 9px #ff32d9}
-.filters button{background:linear-gradient(110deg,#ffb3ed,#ff6fdb);border-color:#fff;color:#940078}.filters button.active{background:linear-gradient(110deg,#d900a8,#ff3bd0);color:#fff}
-input,textarea,select{background:rgba(255,225,250,.94);color:#79005f;border:1px solid #ff4bd4}input::placeholder,textarea::placeholder{color:#b34a9b}
-.item{background:rgba(255,183,241,.84);border:1px solid #fff;border-radius:16px;color:#800064}.details p{color:#8e2678}.item img{border-color:#fff}
-.music{background:linear-gradient(100deg,rgba(255,100,221,.96),rgba(255,185,244,.96));border:2px solid #fff0ff;box-shadow:0 0 18px #ff29d7}.song{color:#810066;font-weight:900}.music button{min-width:42px}
-.welcome{background:radial-gradient(ellipse at 50% 20%,rgba(255,40,213,.55),transparent 45%),linear-gradient(145deg,#30003e,#16001f 75%)}
-.welcomeCard{background:linear-gradient(145deg,rgba(255,145,233,.96),rgba(211,25,174,.93));border:2px solid #fff;box-shadow:0 0 30px #ff35c8;text-shadow:0 1px 3px #8e006b}.welcomeCard p,.welcomeFooter,.welcomeAccess,.welcomeLabel,.welcomeStatus{color:#fff}.welcomeStatus{border-color:#fff;background:rgba(255,255,255,.15)}
-details{background:rgba(255,194,244,.9);border-color:#fff}summary,.label{color:#a00080}
-@media(prefers-reduced-motion:reduce){body:before,body:after{animation:none!important}}
-
 </style>
 </head>
 <body>
-
-<!-- NVCMOD - ĐĂNG KÝ / ĐĂNG NHẬP -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<section id="accountBox" style="max-width:360px;margin:25px auto;padding:20px;background:#25102f;border:1px solid #ff4bd8;border-radius:16px;color:white;text-align:center">
-  <h2 style="color:#ff65df">TÀI KHOẢN NVCMOD</h2>
-
-  <input id="accountEmail" type="email" placeholder="Email"
-    style="width:100%;padding:12px;margin:7px 0;box-sizing:border-box">
-
-  <input id="accountPass" type="password" placeholder="Mật khẩu"
-    style="width:100%;padding:12px;margin:7px 0;box-sizing:border-box">
-
-  <button onclick="nvcRegister()">Đăng ký</button>
-  <button onclick="nvcLogin()">Đăng nhập</button>
-  <button onclick="nvcLogout()">Đăng xuất</button>
-
-  <p id="accountMessage"></p>
-</section>
-
-<script>
-const sbClient = window.supabase.createClient(
-  "https://qfsxcpoyfpunxwxuwqxe.supabase.co",
-  "sb_publishable_P3p1DqtP9ldmseBcaD9EKQ_ewo4j7Lg"
-);
-
-async function nvcRegister() {
-  const email = document.getElementById("accountEmail").value.trim();
-  const password = document.getElementById("accountPass").value;
-
-  const { error } = await sbClient.auth.signUp({
-    email: email,
-    password: password
-  });
-
-  document.getElementById("accountMessage").textContent =
-    error ? error.message : "Đăng ký thành công! Hãy kiểm tra email.";
-}
-
-async function nvcLogin() {
-  const email = document.getElementById("accountEmail").value.trim();
-  const password = document.getElementById("accountPass").value;
-
-  const { error } = await sbClient.auth.signInWithPassword({
-    email: email,
-    password: password
-  });
-
-  document.getElementById("accountMessage").textContent =
-    error ? error.message : "Đăng nhập thành công!";
-}
-
-async function nvcLogout() {
-  const { error } = await sbClient.auth.signOut();
-
-  document.getElementById("accountMessage").textContent =
-    error ? error.message : "Đã đăng xuất.";
-}
-</script>
-
 <div id="welcomeScreen" class="welcome"><div class="welcomeCard">
 <div class="welcomeIcon">✦</div><div class="welcomeLabel">SYSTEM // SECURE ACCESS</div>
 <h2>WELCOME TO <span>NVCMOD</span></h2><div class="welcomeAccess">ACCESS GRANTED • NVCMOD</div>
@@ -167,10 +72,10 @@ async function nvcLogout() {
 <section class="panel hero">
 <div class="avatarWrap"><span class="orbit"></span><img class="avatar" id="avatar" src="https://placehold.co/300x300/240b38/ff8bea?text=NVCMOD" alt="Ảnh đại diện">
 <span class="floatHeart h1">♥</span><span class="floatHeart h2">♡</span><span class="floatHeart h3">♥</span><span class="floatHeart h4">✦</span></div>
-<div><span class="chip" id="siteName">♛ VietCuongXfile</span></div><h1 id="brand">✦ NVCMOD ✦</h1>
-<p class="sub" id="subtitle">♥ HÃY CHỌN THỨ BẠN MUỐN ♥<br>BẠN KO BIẾT GÌ CỨ IBOX ZALO</p><a class="btn" id="mainLink" href="#" target="_blank" rel="noopener">✧ KHÁM PHÁ ✧</a>
+<div><span class="chip" id="siteName">NVCMOD</span></div><h1 id="brand">✦ NVCMOD ✦</h1>
+<p class="sub" id="subtitle">Kho nội dung • liên kết • chia sẻ</p><a class="btn" id="mainLink" href="#" target="_blank" rel="noopener">✧ KHÁM PHÁ ✧</a>
 </section>
-<div class="stats"><div class="stat"><strong id="statViews">5.036</strong><small>Lượt xem</small></div><div class="stat"><strong id="statFiles">0</strong><small>Nội dung</small></div><div class="stat"><strong>♡</strong><small>Pink Edition</small></div></div>
+<div class="stats"><div class="stat"><strong id="statViews">5.036</strong><small>Lượt xem</small></div><div class="stat"><strong id="statFiles">0</strong><small>Nội dung</small></div><div class="stat"><strong>♡</strong><small>Cosmic Edition</small></div></div>
 <section class="panel"><h2>✧ KẾT NỐI</h2><div class="social" id="social"></div></section>
 <section class="panel"><h2>✧ DANH MỤC</h2><div class="filters" id="cats"></div><div class="row between" style="margin-top:10px"><span class="label">BỘ LỌC</span><select id="sort" style="width:auto"><option value="new">Mới trước</option><option value="az">Tên A-Z</option></select></div></section>
 <section class="panel search"><input id="search" placeholder="⌕ Tìm file, game, nội dung..."><button id="searchBtn">Tìm</button></section>
@@ -208,7 +113,7 @@ async function nvcLogout() {
 <script>
 "use strict";
 const defaults={
- siteName:"♛ VietCuongXfile",brand:"✦ NVCMOD ✦",subtitle:"♥ HÃY CHỌN THỨ BẠN MUỐN ♥\nBẠN KO BIẾT GÌ CỨ IBOX ZALO",
+ siteName:"NVCMOD",brand:"✦ NVCMOD ✦",subtitle:"Kho nội dung • liên kết • chia sẻ",
  avatar:"",mainLink:"#",categories:["TẤT CẢ","MOD","PATCH","IPA","APP","KHÁC"],
  social:[{name:"TikTok",url:"#",icon:"♪"},{name:"Zalo",url:"#",icon:"✆"}],
  items:[],shopItems:[],musicUrl:"",musicTitle:""
@@ -250,7 +155,7 @@ function renderHeader(){
  $("mainLink").href=safeUrl(data.mainLink);
 }
 function renderSocial(){
- const links=data.social.map(s=>{const n=String(s.name||"").toLowerCase();const icon=n.includes("youtube")?"▶":n.includes("tiktok")?"♪":n.includes("telegram")?"➤":n.includes("zalo")?"Z":n.includes("nhóm")||n.includes("group")?"♟":(s.icon||"✧");return `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener"><span class="brandIcon">${esc(icon)}</span><span>${esc(s.name)}</span></a>`;}).join("");
+ const links=data.social.map(s=>`<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.icon||"✧")} ${esc(s.name)}</a>`).join("");
  $("social").innerHTML=links||'<div class="empty">Chưa có liên kết</div>';
  $("contactSocial").innerHTML=links||'<div class="empty">Chưa có liên kết hỗ trợ</div>';
  renderSocialManager();
