@@ -89,6 +89,66 @@ details{background:rgba(255,194,244,.9);border-color:#fff}summary,.label{color:#
 </style>
 </head>
 <body>
+
+<!-- NVCMOD - ĐĂNG KÝ / ĐĂNG NHẬP -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<section id="accountBox" style="max-width:360px;margin:25px auto;padding:20px;background:#25102f;border:1px solid #ff4bd8;border-radius:16px;color:white;text-align:center">
+  <h2 style="color:#ff65df">TÀI KHOẢN NVCMOD</h2>
+
+  <input id="accountEmail" type="email" placeholder="Email"
+    style="width:100%;padding:12px;margin:7px 0;box-sizing:border-box">
+
+  <input id="accountPass" type="password" placeholder="Mật khẩu"
+    style="width:100%;padding:12px;margin:7px 0;box-sizing:border-box">
+
+  <button onclick="nvcRegister()">Đăng ký</button>
+  <button onclick="nvcLogin()">Đăng nhập</button>
+  <button onclick="nvcLogout()">Đăng xuất</button>
+
+  <p id="accountMessage"></p>
+</section>
+
+<script>
+const sbClient = window.supabase.createClient(
+  "https://qfsxcpoyfpunxwxuwqxe.supabase.co/rest/v1/",
+  "sb_publishable_P3p1DqtP9ldmseBcaD9EKQ_ewo4j7Lg"
+);
+
+async function nvcRegister() {
+  const email = document.getElementById("accountEmail").value.trim();
+  const password = document.getElementById("accountPass").value;
+
+  const { error } = await sbClient.auth.signUp({
+    email: email,
+    password: password
+  });
+
+  document.getElementById("accountMessage").textContent =
+    error ? error.message : "Đăng ký thành công! Hãy kiểm tra email.";
+}
+
+async function nvcLogin() {
+  const email = document.getElementById("accountEmail").value.trim();
+  const password = document.getElementById("accountPass").value;
+
+  const { error } = await sbClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  document.getElementById("accountMessage").textContent =
+    error ? error.message : "Đăng nhập thành công!";
+}
+
+async function nvcLogout() {
+  const { error } = await sbClient.auth.signOut();
+
+  document.getElementById("accountMessage").textContent =
+    error ? error.message : "Đã đăng xuất.";
+}
+</script>
+
 <div id="welcomeScreen" class="welcome"><div class="welcomeCard">
 <div class="welcomeIcon">✦</div><div class="welcomeLabel">SYSTEM // SECURE ACCESS</div>
 <h2>WELCOME TO <span>NVCMOD</span></h2><div class="welcomeAccess">ACCESS GRANTED • NVCMOD</div>
