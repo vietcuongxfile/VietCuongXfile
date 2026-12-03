@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="vi">
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pink MOD • Kho nội dung</title>
+<style>
+.welcome{
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:radial-gradient(circle at top,#471b48,#130817 75%);
+}
+.welcomeCard{
+  width:100%;
+  max-width:420px;
+  padding:28px 22px;
+  border:1px solid #ff70dc;
+  border-radius:24px;
+  background:linear-gradient(145deg,#29152f,#170d20);
+  box-shadow:0 0 30px #ff35c866,inset 0 0 25px #ff35c822;
+  text-align:center;
+  color:#fff;
+}
+.welcomeIcon{
+  width:55px;
+  height:55px;
+  margin:0 auto 18px;
+  border:1px solid #ff7ce1;
+  border-radius:17px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:30px;
+  color:#ff8de5;
+  box-shadow:0 0 18px #ff45d766;
+}
+.welcomeLabel{
+  color:#ff91e7;
+  font-size:11px;
+  letter-spacing:3px;
+}
+.welcomeCard h1{
+  font-size:25px;
+  margin:18px 0 10px;
+}
+.welcomeCard h1 span{
+  color:#ff75db;
+}
+.welcomeAccess{
+  color:#ffb1ec;
+  font-size:12px;
+  letter-spacing:1px;
+}
+.welcomeStatus{
+  margin:20px 0;
+  padding:10px;
+  border:1px solid #873c79;
+  border-radius:10px;
+  color:#ff9ce9;
+  font-size:11px;
+}
+.welcomeCard p{
+  color:#d9bad9;
+  font-size:13px;
+  line-height:1.7;
+  margin:20px 0;
+}
+.welcomeBtn{
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(90deg,#ff4fc9,#c45bff);
+  color:#fff;
+  font-weight:bold;
+  font-size:14px;
+  box-shadow:0 0 20px #ff42c766;
+}
+.welcomeFooter{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:24px;
+  font-size:10px;
+  color:#d5a8d5;
+  letter-spacing:1px;
+}
+:root{--bg:#fff0f8;--panel:rgba(255,255,255,.74);--panel2:#ffe1f1;--pink:#ff65b5;--pink2:#d94bcb;--txt:#572744;--muted:#986782;--line:#f5b8d8;--cyan:#70dce8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 8% 6%,#ffb9df 0,transparent 32%),radial-gradient(circle at 92% 15%,#e9c5ff 0,transparent 28%),radial-gradient(circle at 45% 80%,#ffd0e9 0,transparent 40%),linear-gradient(135deg,#fff0f8,#ffe1f2 48%,#f7e4ff);background-attachment:fixed;color:var(--txt);font:14px system-ui,-apple-system,Segoe UI,sans-serif;padding:12px 12px 90px}
+.wrap{max-width:720px;margin:auto}.card,.panel{background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,235,247,.72));border:1px solid rgba(255,155,205,.72);border-radius:20px;padding:12px;margin:10px 0;box-shadow:0 8px 26px #c75d9b20;backdrop-filter:blur(14px)}
+.hero{text-align:center;padding:20px 12px;background:linear-gradient(135deg,#fff8fcaa,#ffd7edaa)}.avatar{width:105px;height:105px;border-radius:50%;border:2px solid var(--pink);object-fit:cover;box-shadow:0 0 20px #e879bd77}.chip{display:inline-block;background:#ffe0f1;border:1px solid #f5a5ce;border-radius:30px;padding:7px 12px;color:#a84278;margin:6px 3px}
+h1{letter-spacing:5px;text-shadow:0 2px 12px #f5a5d5;font-size:25px;margin:8px}h2{font-size:13px;letter-spacing:1px;margin:5px 0;color:#f0b3de}
+button,.btn{border:1px solid #573c71;background:linear-gradient(110deg,#9d31cb,#d54f9e);color:white;border-radius:12px;padding:10px 12px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary{background:#ffe5f4;color:#b34b87}button:active{transform:scale(.98)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{text-align:center;border-radius:14px;padding:10px;background:#ffe3f2;border:1px solid #f2b4d5}.stat strong{display:block;color:#ffb9e1;font-size:17px}
+.social{display:grid;grid-template-columns:1fr 1fr;gap:8px}.social a{text-align:center;text-decoration:none;color:#f4d4e9;border:1px solid #4b355d;background:#ffe6f4;border-radius:12px;padding:10px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row.between{justify-content:space-between}.filters{display:flex;gap:6px;overflow:auto;padding:3px 0}.filters button{white-space:nowrap;padding:8px 11px;background:#ffe5f4}.filters button.active{background:#d24da1;border-color:#f6a4d7}
+.search{display:flex;gap:6px}.search input,.editor input,.editor textarea,.editor select{width:100%;background:#fff7fc;color:#63334f;border:1px solid #f0b5d4;border-radius:11px;padding:10px;font:inherit}.search input{flex:1}
+.label{font-size:11px;color:#e9a5d1;letter-spacing:1px}.item{display:flex;gap:10px;align-items:center}.item img{width:54px;height:54px;object-fit:cover;border-radius:13px;border:1px solid #563b6b}.item .details{flex:1;min-width:0}.item h3{font-size:14px;margin:2px 0}.item p{font-size:12px;color:var(--muted);margin:3px 0}.item .actions{display:flex;gap:5px;align-items:center}.iconbtn{padding:8px 10px;border-radius:11px}
+.section{margin-top:16px}.empty{text-align:center;color:var(--muted);padding:20px}.music{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(690px,calc(100% - 24px));z-index:4;background:#fff0f9e8;border:1px solid #e879bd;border-radius:30px;padding:8px 12px;backdrop-filter:blur(10px);display:flex;align-items:center;gap:8px}.music .song{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#a84278}.music button{padding:7px 10px}.editor{display:none}.editor.open{display:block}.editor>*{margin:7px 0}.editor textarea{min-height:75px}.editor .two{display:grid;grid-template-columns:1fr 1fr;gap:7px}.toast{display:none;background:#ffe1f1;color:#963d73;padding:9px;border-radius:10px}.toast.show{display:block}
+@media(max-width:450px){body{padding:8px 8px 90px}.card,.panel{padding:10px}.item .actions{flex-direction:column}.stats{gap:5px}.stat{padding:8px 5px}}
+</style></head>
+<body>
+<div id="welcomeScreen" class="welcome">
+  <div class="welcomeCard">
+    <div class="welcomeIcon">+</div>
+    <div class="welcomeLabel">SYSTEM // SECURE ACCESS</div>
+    <h1>WELCOME TO <span>NVCMOD</span></h1>
+    <div class="welcomeAccess">ACCESS GRANTED • SONCHOIGAME</div>
+    <div class="welcomeStatus">🔴 NVCMOD ONLINE • CONTENT UPDATED</div>
+    <p>KHO LƯU TRỮ MOD VÀ TIỆN ÍCH CỦA NVCMOD</p>
+    <button id="enterWeb" class="welcomeBtn">
+      ✦ &nbsp; VÀO WEB NGAY &nbsp; ➜
+    </button>
+    <div class="welcomeFooter">
+      <span>ENCRYPTED SESSION</span>
+      <span>NVC // 2026</span>
+    </div>
+  </div>
+</div>
+<div class="wrap">
+<div class="panel hero">
+<img class="avatar" id="avatar" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=300&q=80" alt="Ảnh đại diện">
+<div><span class="chip" id="siteName">Sonchoigame ♡</span></div>
+<h1 id="brand">✦ PINK MOD ✦</h1><p id="subtitle" style="color:var(--muted)">Kho nội dung • liên kết • chia sẻ</p>
+<a class="btn" id="mainLink" href="#" target="_blank">✧ KHÁM PHÁ ✧</a>
+</div>
+<div class="stats"><div class="stat"><strong id="statViews">5.036</strong><small>Lượt xem</small></div><div class="stat"><strong id="statFiles">0</strong><small>Nội dung</small></div><div class="stat"><strong>♡</strong><small>Pink Edition</small></div></div>
+<div class="panel"><h2>✧ KẾT NỐI</h2><div class="social" id="social"></div></div>
+<div class="panel"><h2>✧ DANH MỤC</h2><div class="filters" id="cats"></div><div class="row between" style="margin-top:10px"><span class="label">BỘ LỌC</span><select id="sort" style="background:#fff7fc;color:#63334f;border:1px solid #f0b5d4;border-radius:10px;padding:8px"><option value="new">Mới trước</option><option value="az">Tên A-Z</option></select></div></div>
+<div class="panel search"><input id="search" placeholder="⌕ Tìm file, game, nội dung..."><button id="searchBtn">Tìm</button></div>
+<div id="content"></div>
+<div class="panel"><h2>♡ YÊU THÍCH</h2><div id="favContent" class="empty">Chưa có mục yêu thích</div></div>
+<div class="panel"><h2>✧ QUẢN LÝ</h2><button class="secondary" id="toggleEditor">Mở chỉnh sửa</button><div class="editor" id="editor">
+<div class="toast" id="toast"></div>
+<input id="eSiteName" placeholder="Tên hiển thị"><input id="eBrand" placeholder="Tiêu đề lớn"><input id="eSubtitle" placeholder="Mô tả ngắn"><input id="eAvatar" placeholder="URL ảnh đại diện"><input id="eMainLink" placeholder="Liên kết nút chính">
+<div class="two"><input id="eSocialName" placeholder="Tên mạng xã hội"><input id="eSocialUrl" placeholder="URL mạng xã hội"></div><button id="addSocial">Thêm liên kết</button>
+<div id="socialManager"></div>
+<hr style="border-color:#342843"><input id="eCategory" placeholder="Danh mục mới (VD: APP)"><button id="addCategory">Thêm danh mục</button>
+<hr style="border-color:#342843"><input id="eTitle" placeholder="Tên nội dung"><textarea id="eDesc" placeholder="Mô tả"></textarea><div class="two"><input id="eImage" placeholder="URL ảnh / icon"><input id="eLink" placeholder="Liên kết đích"></div><select id="eCat"></select><button id="addItem">Thêm nội dung</button>
+<details style="margin:10px 0;border:1px solid #f0b5d4;border-radius:12px;padding:10px;background:#fff7fc">
+<summary style="cursor:pointer;color:#b34b87;font-weight:bold">🗑 XÓA NỘI DUNG</summary>
+<div id="deleteManager"></div>
+</details>
+<hr style="border-color:#342843"><input id="musicUrl" placeholder="URL file nhạc MP3"><input id="musicTitle" placeholder="Tên bài nhạc"><button id="setMusic">Cập nhật nhạc</button><button class="secondary" id="export">Xuất bản sao dữ liệu</button><button class="secondary" id="importBtn">Nhập bản sao</button><input id="importFile" type="file" accept=".json" style="display:none">
+<p class="label">Các chỉnh sửa được lưu trên thiết bị hiện tại. Để mọi người cùng thấy thay đổi, hãy cập nhật dữ liệu trong mã nguồn / GitHub.</p></div></div>
+</div>
+<div class="music"><span>♫</span><span class="song" id="songLabel">Chưa thiết lập nhạc</span><button id="play">▶</button><button id="stop" class="secondary">■</button></div><audio id="audio" loop></audio>
+<script>
+const defaults={siteName:"Sonchoigame ♡",brand:"✦ PINK MOD ✦",subtitle:"Kho nội dung • liên kết • chia sẻ",avatar:"",mainLink:"#",categories:["TẤT CẢ","MOD","PATCH","IPA","APP","KHÁC"],social:[{name:"Youtube",url:"#",icon:"▶"},{name:"TikTok",url:"#",icon:"♪"},{name:"Telegram",url:"#",icon:"✈"},{name:"Discord",url:"#",icon:"◈"}],items:[{title:"Chào mừng",desc:"Thêm nội dung của bạn trong phần quản lý.",category:"KHÁC",image:"",link:"#"}],musicUrl:"",musicTitle:""};
+const firebaseConfig = {
+  apiKey: "AIzaSyACRP_q1WUi7LNQifDgl6d8G7vow_fxhE0",
+  authDomain: "pink-mod.firebaseapp.com",
+  projectId: "pink-mod",
+  storageBucket: "pink-mod.firebasestorage.app",
+  messagingSenderId: "907023502883",
+  appId: "1:907023502883:web:55ffdf0604796bdea86b96",
+  measurementId: "G-MK636WG2W9"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+const siteRef = db.collection("siteData").doc("main");
+let data=defaults;
+let favs=JSON.parse(localStorage.getItem("pinksite_favs")||"[]"),activeCat="TẤT CẢ";
+const $=id=>document.getElementById(id),
+save=()=>siteRef.set({data},{merge:true})
+  .catch(err=>alert("Lỗi lưu dữ liệu: "+err.message));
+function safeUrl(u){return u||"#"}function toast(s){$("toast").textContent=s;$("toast").classList.add("show");setTimeout(()=> $("toast").classList.remove("show"),2400)}
+function renderHeader(){ $("siteName").textContent=data.siteName;$("brand").textContent=data.brand;$("subtitle").textContent=data.subtitle;$("avatar").src=data.avatar||"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=300&q=80";$("mainLink").href=safeUrl(data.mainLink)}
+function renderSocial(){
+  $("social").innerHTML=data.social.map(s=>`<a href="${safeUrl(s.url)}" target="_blank">${s.icon||"✧"} ${s.name}</a>`).join("");
+  renderSocialManager();
+}
+function renderSocialManager(){
+  const box=$("socialManager");
+  if(!box)return;
+  box.innerHTML="";
+  data.social.forEach((s,i)=>{
+    const row=document.createElement("div");
+    row.className="row between";
+    row.style.margin="8px 0";
+    const name=document.createElement("span");
+    name.textContent=s.name;
+    const btn=document.createElement("button");
+    btn.textContent="Xóa";
+    btn.className="secondary";
+    btn.onclick=()=>{
+      if(confirm("Bạn có chắc muốn xóa liên kết "+s.name+" không?")){
+        data.social.splice(i,1);
+        save();
+        render();
+        toast("Đã xóa liên kết");
+      }
+    };
+    row.append(name,btn);
+    box.appendChild(row);
+  });
+  if(data.social.length===0){
+    box.textContent="Chưa có liên kết nào.";
+  }
+}
+function renderCats(){ $("cats").innerHTML=data.categories.map(c=>`<button class="${activeCat===c?'active':''}" data-cat="${c}">${c}</button>`).join("");$("cats").querySelectorAll("button").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;render()});$("eCat").innerHTML=data.categories.filter(c=>c!=="TẤT CẢ").map(c=>`<option>${c}</option>`).join("")}
+function card(it,i){let f=favs.includes(i);return `<div class="card item"><img src="${it.image||'https://placehold.co/100x100/251a31/e879bd?text=%E2%9C%A7'}"><div class="details"><div class="label">${it.category||"KHÁC"}</div><h3>${it.title}</h3><p>${it.desc||""}</p></div><div class="actions"><button class="secondary iconbtn fav" data-i="${i}">${f?"♥":"♡"}</button><a class="btn iconbtn" href="${safeUrl(it.link)}" target="_blank" rel="noopener">↗</a></div></div>`}
+function renderDeleteManager(){
+ const box=$("deleteManager");
+ if(!box)return;
+ box.innerHTML="";
+ if(!data.items.length){box.textContent="Chưa có nội dung.";return;}
+ data.items.forEach((it,i)=>{
+  const row=document.createElement("div");
+  row.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0;padding:8px;border-bottom:1px solid #eee";
+  const name=document.createElement("span");
+  name.textContent=it.title||"Không tên";
+  const btn=document.createElement("button");
+  btn.textContent="Xóa";
+  btn.className="secondary";
+  btn.onclick=()=>{
+    if(!confirm("Bạn có chắc muốn xóa nội dung này?"))return;
+    data.items.splice(i,1);
+    favs=favs.filter(x=>x!==i).map(x=>x>i?x-1:x);
+    localStorage.setItem("pinksite_favs",JSON.stringify(favs));
+    save();
+    siteRef.get().then(doc=>{
+  if(doc.exists && doc.data().data){
+    data=doc.data().data;
+  }else{
+    data=defaults;
+    return siteRef.set({data:defaults});
+  }
+}).then(()=>{
+  render();
+}).catch(err=>{
+  console.error("Firebase:",err);
+  alert("Không tải được dữ liệu: "+err.message);
+});
+    render();
+    toast("Đã xóa nội dung");
+  };
+  row.append(name,btn);
+  box.appendChild(row);
+ });
+}
+function render(){renderHeader();renderSocial();renderCats();renderDeleteManager();$("statFiles").textContent=data.items.length;let q=$("search").value.toLowerCase();let arr=data.items.map((it,i)=>({...it,_i:i})).filter(it=>(activeCat==="TẤT CẢ"||it.category===activeCat)&&(`${it.title} ${it.desc} ${it.category}`).toLowerCase().includes(q));if($("sort").value==="az")arr.sort((a,b)=>a.title.localeCompare(b.title));else arr.reverse();let groups={};arr.forEach(it=>(groups[it.category||"KHÁC"]??=[]).push(it));$("content").innerHTML=Object.keys(groups).map(g=>`<div class="section"><div class="panel"><h2>✧ ${g}</h2>${groups[g].map(it=>card(it,it._i)).join("")}</div></div>`).join("")||'<div class="empty">Không tìm thấy nội dung</div>';document.querySelectorAll(".fav").forEach(b=>b.onclick=()=>{let i=+b.dataset.i;favs.includes(i)?favs=favs.filter(x=>x!==i):favs.push(i);localStorage.setItem("pinksite_favs",JSON.stringify(favs));render()});let favItems=data.items.map((it,i)=>({...it,_i:i})).filter(it=>favs.includes(it._i));$("favContent").innerHTML=favItems.length?favItems.map(it=>card(it,it._i)).join(""):'<div class="empty">Chưa có mục yêu thích</div>'}
+function bindEdit(){ $("eSiteName").value=data.siteName;$("eBrand").value=data.brand;$("eSubtitle").value=data.subtitle;$("eAvatar").value=data.avatar;$("eMainLink").value=data.mainLink}
+$("toggleEditor").onclick=async()=>{
+  try{
+    if($("editor").classList.contains("open")){
+      $("editor").classList.remove("open");
+      return;
+    }
+
+    let user=auth.currentUser;
+    let password;
+
+    if(user && user.email){
+      password=prompt("Nhập mật khẩu quản trị:");
+      if(!password)return;
+
+      const credential=firebase.auth.EmailAuthProvider.credential(
+        user.email,password
+      );
+
+      await user.reauthenticateWithCredential(credential);
+    }else{
+      const email=prompt("Nhập email quản trị Firebase:");
+      if(!email)return;
+
+      password=prompt("Nhập mật khẩu Firebase:");
+      if(!password)return;
+
+      await auth.signInWithEmailAndPassword(email,password);
+    }
+
+    $("editor").classList.add("open");
+    bindEdit();
+    alert("Đăng nhập quản trị thành công!");
+  }catch(err){
+    alert("Đăng nhập thất bại: "+err.message);
+  }
+};
+$("addSocial").onclick=()=>{let name=$("eSocialName").value.trim(),url=$("eSocialUrl").value.trim();if(!name||!url)return toast("Nhập tên và URL trước");data.social.push({name,url,icon:"✧"});$("eSocialName").value=$("eSocialUrl").value="";save();render();toast("Đã thêm liên kết")};
+$("addCategory").onclick=()=>{let c=$("eCategory").value.trim().toUpperCase();if(!c)return;if(!data.categories.includes(c))data.categories.push(c);$("eCategory").value="";save();renderCats();toast("Đã thêm danh mục")};
+$("addItem").onclick=()=>{let title=$("eTitle").value.trim();if(!title)return toast("Nhập tên nội dung");data.items.push({title,desc:$("eDesc").value,image:$("eImage").value,link:$("eLink").value,category:$("eCat").value});["eTitle","eDesc","eImage","eLink"].forEach(id=>$(id).value="");save();render();toast("Đã thêm nội dung")};
+["eSiteName","eBrand","eSubtitle","eAvatar","eMainLink"].forEach(id=>$(id).addEventListener("change",()=>{data.siteName=$("eSiteName").value;data.brand=$("eBrand").value;data.subtitle=$("eSubtitle").value;data.avatar=$("eAvatar").value;data.mainLink=$("eMainLink").value;save();render()}));
+$("searchBtn").onclick=render;$("search").oninput=render;$("sort").onchange=render;
+$("setMusic").onclick=()=>{data.musicUrl=$("musicUrl").value;data.musicTitle=$("musicTitle").value;save();$("audio").src=data.musicUrl;$("songLabel").textContent=data.musicTitle||"Nhạc nền";toast("Đã cập nhật nhạc")};
+$("play").onclick=async()=>{if(!$("audio").src){toast("Thiết lập URL nhạc trong Quản lý");return}try{await $("audio").play();$("play").textContent="Ⅱ"}catch(e){toast("Không thể phát: kiểm tra URL nhạc")}};$("stop").onclick=()=>{$("audio").pause();$("audio").currentTime=0;$("play").textContent="▶"};
+$("export").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="pinksite-data.json";a.click();URL.revokeObjectURL(a.href)};
+$("importBtn").onclick=()=> $("importFile").click();$("importFile").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{data=JSON.parse(r.result);save();render();bindEdit();toast("Đã nhập dữ liệu")}catch(err){toast("JSON không hợp lệ")}};r.readAsText(f)};
+async function loadData(){
+  try{
+    const doc = await siteRef.get();
+
+    if(doc.exists && doc.data().data){
+      data = doc.data().data;
+    }
+
+    if(data.musicUrl){
+      $("audio").src = data.musicUrl;
+      $("songLabel").textContent = data.musicTitle || "Nhạc nền";
+      $("musicUrl").value = data.musicUrl;
+      $("musicTitle").value = data.musicTitle || "";
+    }
+
+    render();
+  }catch(err){
+    console.error(err);
+    alert("Lỗi tải dữ liệu: " + err.message);
+    render();
+  }
+}
+
+loadData();
+$("enterWeb").onclick=()=>{
+  $("welcomeScreen").style.display="none";
+  if(data.musicUrl){
+    $("audio").src=data.musicUrl;
+    $("audio").play().catch(()=>{});
+  }
+};
+</script></body></html>
